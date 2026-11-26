@@ -29,3 +29,11 @@ signing.properties
 *.log
 *.png
 ui_dump.xml
+
+# Local patching inputs, outputs and credentials
+.local/
+*.apk
+*.apks
+*.aab
+__pycache__/
+*.pyc

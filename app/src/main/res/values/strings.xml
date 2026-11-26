@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">B站首页屏蔽</string>
-    <string name="xposed_description">仅隐藏哔哩哔哩首页推荐信息流（纯客户端 UI 隐藏，不碰网络层/不改埋点），把 B 站当搜索工具用。</string>
+    <string name="app_name">B站首页屏蔽 · 集成模块</string>
+    <string name="xposed_description">嵌入标准版哔哩哔哩后固定开启，隐藏已适配首页子页面的列表。模块没有独立设置页，不修改网络请求。</string>
 </resources>

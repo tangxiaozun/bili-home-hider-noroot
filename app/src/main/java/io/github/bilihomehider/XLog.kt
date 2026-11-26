@@ -1,29 +1,20 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Derived from HackwoodL/io.github.bilihomehider.
+ */
 package io.github.bilihomehider
 
 import android.util.Log
-import de.robv.android.xposed.XposedBridge
+import java.util.Collections
 
-/**
- * 轻量日志工具：同时写 LSPosed 日志和 logcat。绝不写外部存储、绝不联网。
- */
-object XLog {
+/** 仅向 logcat 写适配状态；同类失败在每个进程中只报告一次。 */
+internal object XLog {
+    private val reportedFailures = Collections.synchronizedSet(mutableSetOf<String>())
 
-    fun d(msg: String) {
-        try {
-            Log.d(Config.LOG_TAG, msg)
-        } catch (_: Throwable) { }
-        try {
-            XposedBridge.log("[${Config.LOG_TAG}] $msg")
-        } catch (_: Throwable) { }
+    fun info(message: String) {
+        Log.i(Config.LOG_TAG, message)
     }
 
-    fun e(msg: String, t: Throwable? = null) {
-        try {
-            Log.e(Config.LOG_TAG, msg, t)
-        } catch (_: Throwable) { }
-        try {
-            XposedBridge.log("[${Config.LOG_TAG}][E] $msg")
-            if (t != null) XposedBridge.log(t)
-        } catch (_: Throwable) { }
+    fun errorOnce(key: String, message: String, error: Throwable? = null) {
+        if (reportedFailures.add(key)) Log.e(Config.LOG_TAG, message, error)
     }
 }
