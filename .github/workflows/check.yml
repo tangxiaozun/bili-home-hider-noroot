@@ -26,6 +26,8 @@ jobs:
       - name: Test packaging and replacement rules
         run: python3 -m unittest discover -s tools -p 'test_*.py'
       - name: Install Android build dependencies
-        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - name: Test, lint and build module
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --console=plain
